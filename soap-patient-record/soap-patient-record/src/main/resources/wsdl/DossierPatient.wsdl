@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions
+    xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    xmlns:tns="http://smarthealth.example.com/dossierpatient"
+    targetNamespace="http://smarthealth.example.com/dossierpatient"
+    name="DossierPatientService">
+
+  <wsdl:documentation>
+    Service SOAP "Dossier Patient Informatise et Facturation Assurance".
+    Simule le systeme institutionnel (CNAM / dossier hospitalier) : donnees certifiees.
+  </wsdl:documentation>
+
+  <!-- 1. TYPES : on importe le schema XSD -->
+  <wsdl:types>
+    <xs:schema>
+      <xs:import namespace="http://smarthealth.example.com/dossierpatient"
+                 schemaLocation="DossierPatient.xsd"/>
+    </xs:schema>
+  </wsdl:types>
+
+  <!-- 2. MESSAGES -->
+  <wsdl:message name="EnteteSecuriteMessage">
+    <wsdl:part name="entete" element="tns:EnteteSecurite"/>
+  </wsdl:message>
+
+  <wsdl:message name="VerifierDroitsCNAMInput">
+    <wsdl:part name="parameters" element="tns:VerifierDroitsCNAMRequest"/>
+  </wsdl:message>
+  <wsdl:message name="VerifierDroitsCNAMOutput">
+    <wsdl:part name="parameters" element="tns:VerifierDroitsCNAMResponse"/>
+  </wsdl:message>
+
+  <wsdl:message name="EmettreFeuilleDeSoinsInput">
+    <wsdl:part name="parameters" element="tns:EmettreFeuilleDeSoinsRequest"/>
+  </wsdl:message>
+  <wsdl:message name="EmettreFeuilleDeSoinsOutput">
+    <wsdl:part name="parameters" element="tns:EmettreFeuilleDeSoinsResponse"/>
+  </wsdl:message>
+
+  <wsdl:message name="ConsulterHistoriqueInput">
+    <wsdl:part name="parameters" element="tns:ConsulterHistoriqueRequest"/>
+  </wsdl:message>
+  <wsdl:message name="ConsulterHistoriqueOutput">
+    <wsdl:part name="parameters" element="tns:ConsulterHistoriqueResponse"/>
+  </wsdl:message>
+
+  <wsdl:message name="ComparerPrisesEnChargeInput">
+    <wsdl:part name="parameters" element="tns:ComparerPrisesEnChargeRequest"/>
+  </wsdl:message>
+  <wsdl:message name="ComparerPrisesEnChargeOutput">
+    <wsdl:part name="parameters" element="tns:ComparerPrisesEnChargeResponse"/>
+  </wsdl:message>
+
+  <wsdl:message name="ErreurMetierFault">
+    <wsdl:part name="fault" element="tns:ErreurMetier"/>
+  </wsdl:message>
+
+  <!-- 3. PORT TYPE : operations abstraites -->
+  <wsdl:portType name="DossierPatientPortType">
+
+    <wsdl:operation name="verifierDroitsCNAM">
+      <wsdl:documentation>Verifie les droits d'assurance d'un patient pour une prestation donnee.</wsdl:documentation>
+      <wsdl:input message="tns:VerifierDroitsCNAMInput"/>
+      <wsdl:output message="tns:VerifierDroitsCNAMOutput"/>
+      <wsdl:fault name="ErreurMetier" message="tns:ErreurMetierFault"/>
+    </wsdl:operation>
+
+    <wsdl:operation name="emettreFeuilleDeSoins">
+      <wsdl:documentation>Enregistre des actes medicaux et emet une feuille de soins certifiee.</wsdl:documentation>
+      <wsdl:input message="tns:EmettreFeuilleDeSoinsInput"/>
+      <wsdl:output message="tns:EmettreFeuilleDeSoinsOutput"/>
+      <wsdl:fault name="ErreurMetier" message="tns:ErreurMetierFault"/>
+    </wsdl:operation>
+
+    <wsdl:operation name="consulterHistorique">
+      <wsdl:documentation>Retourne l'historique medical certifie d'un patient.</wsdl:documentation>
+      <wsdl:input message="tns:ConsulterHistoriqueInput"/>
+      <wsdl:output message="tns:ConsulterHistoriqueOutput"/>
+      <wsdl:fault name="ErreurMetier" message="tns:ErreurMetierFault"/>
+    </wsdl:operation>
+
+    <wsdl:operation name="comparerPrisesEnCharge">
+      <wsdl:documentation>Compare les garanties de deux prises en charge (feuilles de soins).</wsdl:documentation>
+      <wsdl:input message="tns:ComparerPrisesEnChargeInput"/>
+      <wsdl:output message="tns:ComparerPrisesEnChargeOutput"/>
+      <wsdl:fault name="ErreurMetier" message="tns:ErreurMetierFault"/>
+    </wsdl:operation>
+
+  </wsdl:portType>
+
+  <!-- 4. BINDING : SOAP 1.1, style document/literal -->
+  <wsdl:binding name="DossierPatientBinding" type="tns:DossierPatientPortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+
+    <wsdl:operation name="verifierDroitsCNAM">
+      <soap:operation soapAction="http://smarthealth.example.com/dossierpatient/verifierDroitsCNAM"/>
+      <wsdl:input>
+        <soap:header message="tns:EnteteSecuriteMessage" part="entete" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ErreurMetier"><soap:fault name="ErreurMetier" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+
+    <wsdl:operation name="emettreFeuilleDeSoins">
+      <soap:operation soapAction="http://smarthealth.example.com/dossierpatient/emettreFeuilleDeSoins"/>
+      <wsdl:input>
+        <soap:header message="tns:EnteteSecuriteMessage" part="entete" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ErreurMetier"><soap:fault name="ErreurMetier" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+
+    <wsdl:operation name="consulterHistorique">
+      <soap:operation soapAction="http://smarthealth.example.com/dossierpatient/consulterHistorique"/>
+      <wsdl:input>
+        <soap:header message="tns:EnteteSecuriteMessage" part="entete" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ErreurMetier"><soap:fault name="ErreurMetier" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+
+    <wsdl:operation name="comparerPrisesEnCharge">
+      <soap:operation soapAction="http://smarthealth.example.com/dossierpatient/comparerPrisesEnCharge"/>
+      <wsdl:input>
+        <soap:header message="tns:EnteteSecuriteMessage" part="entete" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ErreurMetier"><soap:fault name="ErreurMetier" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+
+  </wsdl:binding>
+
+  <!-- 5. SERVICE : adresse du endpoint -->
+  <wsdl:service name="DossierPatientService">
+    <wsdl:port name="DossierPatientPort" binding="tns:DossierPatientBinding">
+      <soap:address location="http://localhost:8001/ws/dossier-patient"/>
+    </wsdl:port>
+  </wsdl:service>
+
+</wsdl:definitions>
