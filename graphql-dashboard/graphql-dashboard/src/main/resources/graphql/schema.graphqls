@@ -1,0 +1,69 @@
+# Dates au format ISO 8601 (String), ex: "2026-11-25T10:30:00Z"
+
+enum Severity {
+  WARNING
+  CRITICAL
+}
+
+enum RiskLevel {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+type Patient {
+  id: ID!                      # ex: "P-0001"
+  nom: String!
+  prenom: String!
+  age: Int!
+  service: String!             # ex: "Cardiologie"
+  pathologie: String
+  niveauRisque: RiskLevel!
+  constantes(limit: Int = 5): [ConstanteVitale!]!   # dernières constantes
+  alertes(limit: Int = 5): [Alerte!]!               # alertes récentes
+  traitements: [Traitement!]!                       # traitement en cours
+}
+
+type ConstanteVitale {
+  frequenceCardiaque: Int!
+  spo2: Int!
+  temperature: Float!
+  date: String!
+}
+
+type Alerte {
+  id: ID!
+  gravite: Severity!
+  type: String!
+  message: String!
+  date: String!
+}
+
+type Traitement {
+  medicament: String!
+  posologie: String!
+  dateDebut: String!
+}
+
+# Fiche d'intervention d'urgence consolidée
+type FicheIntervention {
+  id: ID!
+  patient: Patient!
+  alerte: Alerte!
+  couvertureAssurance: Boolean!     # résultat du SOAP
+  tauxRemboursement: Int            # ex: 80 ou 50
+  rendezVousUrgence: String         # id/date du RDV créé via REST
+  creeLe: String!
+}
+
+input PatientFilter {
+  service: String
+  pathologie: String
+  niveauRisque: RiskLevel
+}
+
+type Query {
+  patient(id: ID!): Patient
+  patients(filter: PatientFilter): [Patient!]!
+  ficheIntervention(alerteId: ID!): FicheIntervention
+}
