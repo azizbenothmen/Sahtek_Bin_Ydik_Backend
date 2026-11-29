@@ -12,7 +12,7 @@ enum RiskLevel {
 }
 
 type Patient {
-  id: ID!                      # ex: "P-0001"
+  id: String!                      # ex: "P-0001"
   nom: String!
   prenom: String!
   age: Int!
@@ -32,7 +32,7 @@ type ConstanteVitale {
 }
 
 type Alerte {
-  id: ID!
+  id: String!
   gravite: Severity!
   type: String!
   message: String!
@@ -47,7 +47,7 @@ type Traitement {
 
 # Fiche d'intervention d'urgence consolidée
 type FicheIntervention {
-  id: ID!
+  id: String!
   patient: Patient!
   alerte: Alerte!
   couvertureAssurance: Boolean!     # résultat du SOAP
@@ -63,7 +63,7 @@ input PatientFilter {
 }
 
 type Query {
-  patient(id: ID!): Patient
+  patient(id: String!): Patient
   patients(filter: PatientFilter): [Patient!]!
-  ficheIntervention(alerteId: ID!): FicheIntervention
+  ficheIntervention(alerteId: String!): FicheIntervention
 }
