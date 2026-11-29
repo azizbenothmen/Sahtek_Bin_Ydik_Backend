@@ -610,7 +610,7 @@ components:
           enum: [CONSULTATION_URGENCE, AMBULANCE]
         niveauGravite:
           type: string
-          enum: [MODERE, ELEVE, CRITIQUE]
+          enum: [WARNING, CRITICAL]
         motif:
           type: string
         adresseIntervention:
