@@ -12,7 +12,6 @@
     Simule le systeme institutionnel (CNAM / dossier hospitalier) : donnees certifiees.
   </wsdl:documentation>
 
-  <!-- 1. TYPES : on importe le schema XSD -->
   <wsdl:types>
     <xs:schema>
       <xs:import namespace="http://smarthealth.example.com/dossierpatient"
@@ -20,7 +19,6 @@
     </xs:schema>
   </wsdl:types>
 
-  <!-- 2. MESSAGES -->
   <wsdl:message name="EnteteSecuriteMessage">
     <wsdl:part name="entete" element="tns:EnteteSecurite"/>
   </wsdl:message>
@@ -90,7 +88,6 @@
 
   </wsdl:portType>
 
-  <!-- 4. BINDING : SOAP 1.1, style document/literal -->
   <wsdl:binding name="DossierPatientBinding" type="tns:DossierPatientPortType">
     <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
 
@@ -136,7 +133,6 @@
 
   </wsdl:binding>
 
-  <!-- 5. SERVICE : adresse du endpoint -->
   <wsdl:service name="DossierPatientService">
     <wsdl:port name="DossierPatientPort" binding="tns:DossierPatientBinding">
       <soap:address location="http://localhost:8001/ws/dossier-patient"/>

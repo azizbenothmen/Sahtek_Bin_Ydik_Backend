@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<bindings version="3.0" xmlns="https://jakarta.ee/xml/ns/jaxb">
+  <!--
+
+Ce fichier a été généré par Eclipse Implementation of JAXB, v4.0.8 
+Voir https://eclipse-ee4j.github.io/jaxb-ri 
+Toute modification apportée à ce fichier sera perdue lors de la recompilation du schéma source.
+Généré le : 2026.11.29 à 03:56:04 PM CET
+  -->
+  <bindings scd="x-schema::tns" if-exists="true" auto-acknowledge="true" xmlns:tns="http://smarthealth.example.com/dossierpatient">
+    <schemaBindings map="false">
+      <package name="healthCare.soap.model"/>
+    </schemaBindings>
+    <bindings scd="tns:EnteteSecurite" if-exists="true" auto-acknowledge="true">
+      <class ref="healthCare.soap.model.EnteteSecurite"/>
+    </bindings>
+    <bindings scd="tns:VerifierDroitsCNAMRequest" if-exists="true" auto-acknowledge="true">
+      <class ref="healthCare.soap.model.VerifierDroitsCNAMRequest"/>
+    </bindings>
+    <bindings scd="tns:VerifierDroitsCNAMResponse" if-exists="true" auto-acknowledge="true">
+      <class ref="healthCare.soap.model.VerifierDroitsCNAMResponse"/>
+    </bindings>
+    <bindings scd="~tns:PatientType" if-exists="true" auto-acknowledge="true">
+      <class ref="healthCare.soap.model.PatientType"/>
+    </bindings>
+    <bindings scd="~tns:CouvertureType" if-exists="true" auto-acknowledge="true">
+      <class ref="healthCare.soap.model.CouvertureType"/>
+    </bindings>
+    <bindings scd="tns:EmettreFeuilleDeSoinsRequest" if-exists="true" auto-acknowledge="true">
+      <class ref="healthCare.soap.model.EmettreFeuilleDeSoinsRequest"/>
+    </bindings>
+    <bindings scd="~tns:ActeDemandeType" if-exists="true" auto-acknowledge="true">
+      <class ref="healthCare.soap.model.ActeDemandeType"/>
+    </bindings>
+    <bindings scd="tns:EmettreFeuilleDeSoinsResponse" if-exists="true" auto-acknowledge="true">
+      <class ref="healthCare.soap.model.EmettreFeuilleDeSoinsResponse"/>
+    </bindings>
+    <bindings scd="~tns:FeuilleDeSoinsType" if-exists="true" auto-acknowledge="true">
+      <class ref="healthCare.soap.model.FeuilleDeSoinsType"/>
+    </bindings>
+    <bindings scd="tns:ConsulterHistoriqueRequest" if-exists="true" auto-acknowledge="true">
+      <class ref="healthCare.soap.model.ConsulterHistoriqueRequest"/>
+    </bindings>
+    <bindings scd="~tns:PeriodeType" if-exists="true" auto-acknowledge="true">
+      <class ref="healthCare.soap.model.PeriodeType"/>
+    </bindings>
+    <bindings scd="tns:ConsulterHistoriqueResponse" if-exists="true" auto-acknowledge="true">
+      <class ref="healthCare.soap.model.ConsulterHistoriqueResponse"/>
+    </bindings>
+    <bindings scd="~tns:EvenementHistoriqueType" if-exists="true" auto-acknowledge="true">
+      <class ref="healthCare.soap.model.EvenementHistoriqueType"/>
+    </bindings>
+    <bindings scd="tns:ComparerPrisesEnChargeRequest" if-exists="true" auto-acknowledge="true">
+      <class ref="healthCare.soap.model.ComparerPrisesEnChargeRequest"/>
+    </bindings>
+    <bindings scd="tns:ComparerPrisesEnChargeResponse" if-exists="true" auto-acknowledge="true">
+      <class ref="healthCare.soap.model.ComparerPrisesEnChargeResponse"/>
+    </bindings>
+    <bindings scd="~tns:DifferenceGarantieType" if-exists="true" auto-acknowledge="true">
+      <class ref="healthCare.soap.model.DifferenceGarantieType"/>
+    </bindings>
+    <bindings scd="tns:ErreurMetier" if-exists="true" auto-acknowledge="true">
+      <class ref="healthCare.soap.model.ErreurMetier"/>
+    </bindings>
+    <bindings scd="~tns:LigneActeType" if-exists="true" auto-acknowledge="true">
+      <class ref="healthCare.soap.model.LigneActeType"/>
+    </bindings>
+    <bindings scd="~tns:StatutDroitsType" if-exists="true" auto-acknowledge="true">
+      <typesafeEnumClass ref="healthCare.soap.model.StatutDroitsType"/>
+    </bindings>
+    <bindings scd="~tns:StatutFeuilleType" if-exists="true" auto-acknowledge="true">
+      <typesafeEnumClass ref="healthCare.soap.model.StatutFeuilleType"/>
+    </bindings>
+    <bindings scd="~tns:TypeEvenementType" if-exists="true" auto-acknowledge="true">
+      <typesafeEnumClass ref="healthCare.soap.model.TypeEvenementType"/>
+    </bindings>
+  </bindings>
+</bindings>
+
