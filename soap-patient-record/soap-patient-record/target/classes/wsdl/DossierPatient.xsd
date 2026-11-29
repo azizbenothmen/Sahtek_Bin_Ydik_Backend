@@ -35,11 +35,11 @@
   </xs:simpleType>
 
   <xs:simpleType name="TauxRemboursementType">
-    <xs:annotation><xs:documentation>Taux de prise en charge : 0.50, 0.80 ou 1.00.</xs:documentation></xs:annotation>
+    <xs:annotation><xs:documentation>Taux de prise en charge : 50, 80 ou 100.</xs:documentation></xs:annotation>
     <xs:restriction base="xs:decimal">
-      <xs:enumeration value="0.50"/>
-      <xs:enumeration value="0.80"/>
-      <xs:enumeration value="1.00"/>
+      <xs:enumeration value="50"/>
+      <xs:enumeration value="80"/>
+      <xs:enumeration value="100"/>
     </xs:restriction>
   </xs:simpleType>
 
