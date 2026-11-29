@@ -1,0 +1,97 @@
+//
+// Ce fichier a été généré par Eclipse Implementation of JAXB, v4.0.8 
+// Voir https://eclipse-ee4j.github.io/jaxb-ri 
+// Toute modification apportée à ce fichier sera perdue lors de la recompilation du schéma source.
+// Généré le : 2026.11.29 à 08:21:34 PM CET
+//
+
+package healthCare.soap.model;
+
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlElement;
+import jakarta.xml.bind.annotation.XmlRootElement;
+import jakarta.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Classe Java pour anonymous complex type.</p>
+ * 
+ * <p>Le fragment de schéma suivant indique le contenu attendu figurant dans cette classe.</p>
+ * 
+ * <pre>{@code
+ * <complexType>
+ *   <complexContent>
+ *     <restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *       <sequence>
+ *         <element name="idPatient" type="{http://smarthealth.example.com/dossierpatient}IdentifiantPatientType"/>
+ *         <element name="periode" type="{http://smarthealth.example.com/dossierpatient}PeriodeType" minOccurs="0"/>
+ *       </sequence>
+ *     </restriction>
+ *   </complexContent>
+ * </complexType>
+ * }</pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "", propOrder = {
+    "idPatient",
+    "periode"
+})
+@XmlRootElement(name = "ConsulterHistoriqueRequest")
+public class ConsulterHistoriqueRequest {
+
+    @XmlElement(required = true)
+    protected String idPatient;
+    protected PeriodeType periode;
+
+    /**
+     * Obtient la valeur de la propriété idPatient.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getIdPatient() {
+        return idPatient;
+    }
+
+    /**
+     * Définit la valeur de la propriété idPatient.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setIdPatient(String value) {
+        this.idPatient = value;
+    }
+
+    /**
+     * Obtient la valeur de la propriété periode.
+     * 
+     * @return
+     *     possible object is
+     *     {@link PeriodeType }
+     *     
+     */
+    public PeriodeType getPeriode() {
+        return periode;
+    }
+
+    /**
+     * Définit la valeur de la propriété periode.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link PeriodeType }
+     *     
+     */
+    public void setPeriode(PeriodeType value) {
+        this.periode = value;
+    }
+
+}
