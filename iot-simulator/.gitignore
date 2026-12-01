@@ -1,0 +1,4 @@
+.venv/
+__pycache__/
+stubs/telemetry_pb2.py
+stubs/telemetry_pb2_grpc.py
