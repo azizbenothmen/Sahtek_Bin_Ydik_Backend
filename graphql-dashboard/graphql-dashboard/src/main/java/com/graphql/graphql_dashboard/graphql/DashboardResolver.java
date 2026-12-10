@@ -13,6 +13,7 @@ import com.graphql.graphql_dashboard.model.ConstanteVitale;
 import com.graphql.graphql_dashboard.model.FicheIntervention;
 import com.graphql.graphql_dashboard.model.Patient;
 import com.graphql.graphql_dashboard.model.PatientFilter;
+import com.graphql.graphql_dashboard.client.OrchestratorClient;
 import com.graphql.graphql_dashboard.model.Traitement;
 import com.graphql.graphql_dashboard.service.DonneesMedicales;
 
@@ -27,9 +28,11 @@ import com.graphql.graphql_dashboard.service.DonneesMedicales;
 public class DashboardResolver {
 
 	private final DonneesMedicales donnees;
+	private final OrchestratorClient orchestrator;
 
-	public DashboardResolver(DonneesMedicales donnees) {
+	public DashboardResolver(DonneesMedicales donnees, OrchestratorClient orchestrator) {
 		this.donnees = donnees;
+		this.orchestrator = orchestrator;
 	}
 
 	// ---------- Queries racines ----------
@@ -45,27 +48,30 @@ public class DashboardResolver {
 	}
 
 	/**
-	 * Fiche consolidee. Phase 1 : tout vient des donnees locales ;
-	 * Phase 2 : l'orchestrator remplira couverture/taux (SOAP) et le
-	 * creneau d'urgence (REST). Valeurs de repli en attendant.
+	 * Fiche consolidee. Les donnees cliniques viennent du dataset local ;
+	 * les resultats inter-services (couverture CNAM via SOAP, RDV d'urgence
+	 * via REST) sont recuperes aupres de l'orchestrateur. Valeurs de repli
+	 * si l'orchestrateur ne repond pas (mode degrade).
 	 */
 	@QueryMapping
 	public FicheIntervention ficheIntervention(@Argument String alerteId) {
 		return donnees.alerteAvecPatient(alerteId)
-				.map(e -> nouvelleFiche(e))
+				.map(e -> nouvelleFiche(e, alerteId))
 				.orElse(null);
 	}
 
-	private FicheIntervention nouvelleFiche(Map.Entry<Patient, Alerte> e) {
+	private FicheIntervention nouvelleFiche(Map.Entry<Patient, Alerte> e, String alerteId) {
 		Patient p = e.getKey();
 		Alerte a = e.getValue();
+		// resultats reels du workflow si l'orchestrateur l'a deja traitee
+		var recap = orchestrator.workflowPourAlerte(alerteId).orElse(null);
 		return new FicheIntervention(
 				"FICHE-" + a.id(),
 				p,
 				a,
-				true,                                  // repli : couverture présumée OK (→ SOAP Phase 2)
-				80,                                    // repli : taux 80 % (→ SOAP Phase 2)
-				"RDV-URG-" + a.id(),                   // repli : placeholder (→ REST Phase 2)
+				recap != null ? Boolean.TRUE.equals(recap.assuranceValide()) : true,   // repli si indisponible
+				recap != null ? recap.tauxRemboursement() : 80,
+				recap != null ? recap.rendezVousUrgence() : "RDV-URG-" + a.id(),
 				a.date());
 	}
 
