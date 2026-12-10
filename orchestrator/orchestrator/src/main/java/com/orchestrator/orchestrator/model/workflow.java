@@ -7,11 +7,9 @@ import jakarta.persistence.EnumType;
 
 
 public class workflow {
-
-
     @Id
     private String workflowId;
-    
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private workflowStep status;
