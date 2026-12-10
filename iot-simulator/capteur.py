@@ -6,13 +6,15 @@ Simule un capteur cardiaque qui envoie un flux de mesures biométriques
 vers le service gRPC de télémétrie (StreamVitals), et écoute les alertes
 émises en temps réel (SubscribeAlerts).
 
-Prérequis : le service grpc-telemetry doit tourner sur localhost:9000.
+Prérequis : le service grpc-telemetry doit tourner sur localhost:8005
+(port configurable via la variable d'environnement TELEMETRY_GRPC_PORT).
 
 Usage :
     python3 capteur.py            # patient P-0001 par défaut
     python3 capteur.py P-0002
 """
 
+import os
 import sys
 import time
 import threading
@@ -25,7 +27,7 @@ import grpc
 import telemetry_pb2 as pb
 import telemetry_pb2_grpc as pb_grpc
 
-SERVER = "localhost:9000"
+SERVER = "localhost:" + os.environ.get("TELEMETRY_GRPC_PORT", "8005")
 PATIENT_ID = sys.argv[1] if len(sys.argv) > 1 else "P-0001"
 
 
