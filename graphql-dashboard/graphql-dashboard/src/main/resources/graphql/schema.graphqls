@@ -12,7 +12,7 @@ enum RiskLevel {
 }
 
 type Patient {
-  id: String!                      # ex: "P-0001"
+  id: String!                     
   nom: String!
   prenom: String!
   age: Int!
