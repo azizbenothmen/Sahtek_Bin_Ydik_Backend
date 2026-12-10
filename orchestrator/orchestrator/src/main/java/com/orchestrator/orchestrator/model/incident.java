@@ -44,8 +44,7 @@ public class incident {
 
     private boolean degraded;
 
-    @Enumerated(EnumType.STRING)
-    private currentStep step;
+    
 
     @Column(length = 500)
     private String failureReason;
@@ -63,7 +62,6 @@ public class incident {
         this.detectedAt = detectedAt;
         this.lastAlertAt = detectedAt;
         this.alertCount = 1;
-        this.step=currentStep.ALERT_RECEIVED;
     }
 
 
@@ -115,5 +113,4 @@ public class incident {
     public Instant getCompletedAt() { return completedAt; }
     public boolean isDegraded() { return degraded; }
     public String getFailureReason() { return failureReason; }
-    public currentStep getCurrentStep(){return step;}
 }
