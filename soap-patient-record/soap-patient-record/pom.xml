@@ -19,7 +19,7 @@
 	<description>Service SOAP Dossier Patient et Facturation Assurance (Spring WS, contract-first)</description>
 
 	<properties>
-		<java.version>25</java.version>
+		<java.version>21</java.version>
 		<jaxb-plugin.version>4.0.14</jaxb-plugin.version>
 	</properties>
 
@@ -42,6 +42,10 @@
 		<dependency>
 			<groupId>jakarta.xml.bind</groupId>
 			<artifactId>jakarta.xml.bind-api</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>jakarta.xml.soap</groupId>
+			<artifactId>jakarta.xml.soap-api</artifactId>
 		</dependency>
 		<dependency>
 			<groupId>org.glassfish.jaxb</groupId>
