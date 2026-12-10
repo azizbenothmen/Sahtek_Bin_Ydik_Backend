@@ -135,7 +135,7 @@
 
   <wsdl:service name="DossierPatientService">
     <wsdl:port name="DossierPatientPort" binding="tns:DossierPatientBinding">
-      <soap:address location="http://localhost:8001/ws/dossier-patient"/>
+      <soap:address location="http://localhost:8083/ws/dossier-patient"/>
     </wsdl:port>
   </wsdl:service>
 
