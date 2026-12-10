@@ -5,7 +5,7 @@ import { RouterLink, RouterView } from 'vue-router'
 <template>
   <div class="layout">
     <header class="topbar">
-      <div class="brand">🏥 Smart Healthcare</div>
+      <div class="brand">Smart Healthcare</div>
       <nav class="nav">
         <RouterLink to="/patient">Espace Patient</RouterLink>
         <RouterLink to="/medecin">Dashboard Médecin</RouterLink>

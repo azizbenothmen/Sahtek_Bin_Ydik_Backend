@@ -62,7 +62,7 @@ async function enregistrerProfil() {
     <div v-if="message" class="flash">{{ message }}</div>
 
     <div class="card">
-      <h2>📅 Mes rendez-vous</h2>
+      <h2>Mes rendez-vous</h2>
       <table class="table" v-if="rdv.length">
         <thead>
           <tr><th>Date</th><th>Motif</th><th>Statut</th><th>Urgent</th><th></th></tr>
@@ -85,7 +85,7 @@ async function enregistrerProfil() {
     </div>
 
     <div class="card">
-      <h2>➕ Prendre un rendez-vous</h2>
+      <h2>Prendre un rendez-vous</h2>
       <div class="form">
         <label>Praticien</label>
         <select v-model="praticienChoisi" @change="choisirPraticien">
@@ -107,7 +107,7 @@ async function enregistrerProfil() {
     </div>
 
     <div class="card">
-      <h2>💊 Mes prescriptions</h2>
+      <h2>Mes prescriptions</h2>
       <div v-for="o in ordonnances" :key="o.id" style="margin-bottom: 0.8rem">
         <div class="ligne">
           <span>Ordonnance du {{ o.datePrescription }} — Dr {{ o.idPraticien }}</span>
@@ -120,7 +120,7 @@ async function enregistrerProfil() {
     </div>
 
     <div class="card">
-      <h2>👤 Mon profil</h2>
+      <h2>Mon profil</h2>
       <div class="form">
         <label>Téléphone</label>
         <input v-model="profil.telephone" />
@@ -130,7 +130,7 @@ async function enregistrerProfil() {
         <input v-model="profil.adresse" />
         <div>
           <button class="btn" @click="enregistrerProfil">Enregistrer</button>
-          <span v-if="profilEnregistre" class="badge ok" style="margin-left: 0.6rem">Enregistré ✓</span>
+          <span v-if="profilEnregistre" class="badge ok" style="margin-left: 0.6rem">Enregistré</span>
         </div>
       </div>
     </div>

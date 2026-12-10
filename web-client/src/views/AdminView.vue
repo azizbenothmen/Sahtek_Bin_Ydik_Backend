@@ -21,7 +21,7 @@ onMounted(async () => {
     <p class="sous-titre">État de la plateforme et historique des alertes — servis par l'orchestrateur</p>
 
     <div class="card">
-      <h2>🩺 État des services</h2>
+      <h2>État des services</h2>
       <table class="table">
         <thead>
           <tr><th>Service</th><th>Protocole</th><th>Statut</th><th>Latence</th></tr>
@@ -38,7 +38,7 @@ onMounted(async () => {
     </div>
 
     <div class="card">
-      <h2>🔔 Historique des alertes</h2>
+      <h2>Historique des alertes</h2>
       <table class="table" v-if="alertes.length">
         <thead>
           <tr><th>Date</th><th>Gravité</th><th>Type</th><th>Patient</th><th>Message</th></tr>

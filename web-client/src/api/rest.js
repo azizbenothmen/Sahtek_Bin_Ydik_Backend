@@ -1,5 +1,5 @@
 // Appels REST du portail patient (rest-patient-portal via la Gateway).
-// ⚠️ Mocks pour l'instant. Les contrôleurs Patient / RendezVous / Prescription /
+// Mocks pour l'instant. Les contrôleurs Patient / RendezVous / Prescription /
 // InterventionUrgence n'existent pas encore côté backend — à raccorder dès qu'ils sont là.
 // Les formes de données suivent exactement les DTOs Java (RendezVousDto, PatientDto, ...).
 
