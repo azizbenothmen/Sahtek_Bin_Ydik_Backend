@@ -10,7 +10,7 @@ import java.time.OffsetDateTime;
 public record InterventionUrgenceDto(
         @Schema(accessMode = Schema.AccessMode.READ_ONLY, example = "1", requiredMode = Schema.RequiredMode.REQUIRED)
         Long id,
-        @Schema(example = "10000003", pattern = "^[0-9]{8}$", requiredMode = Schema.RequiredMode.REQUIRED)
+        @Schema(example = "P-0003", pattern = "^P-[0-9]{4}", requiredMode = Schema.RequiredMode.REQUIRED)
         String idPatient,
         @Schema(requiredMode = Schema.RequiredMode.REQUIRED)
         TypeIntervention typeIntervention,
