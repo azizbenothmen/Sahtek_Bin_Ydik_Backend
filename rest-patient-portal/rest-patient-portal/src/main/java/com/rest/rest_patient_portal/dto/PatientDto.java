@@ -5,7 +5,7 @@ import java.time.LocalDate;
 
 @Schema(name = "Patient", description = "Profil et coordonnees du patient")
 public record PatientDto(
-        @Schema(example = "10000001", pattern = "^[0-9]{8}$", requiredMode = Schema.RequiredMode.REQUIRED)
+        @Schema(example = "P-0001", pattern = "^P-[0-9]{4}", requiredMode = Schema.RequiredMode.REQUIRED)
         String idPatient,
         @Schema(accessMode = Schema.AccessMode.READ_ONLY, example = "Trabelsi", requiredMode = Schema.RequiredMode.REQUIRED)
         String nom,

@@ -142,7 +142,7 @@ paths:
             schema:
               $ref: '#/components/schemas/RendezVousCreation'
             example:
-              idPatient: "10000001"
+              idPatient: "P-0001"
               idCreneau: 42
               motif: Controle annuel
       responses:
@@ -318,7 +318,7 @@ paths:
             schema:
               $ref: '#/components/schemas/InterventionUrgenceCreation'
             example:
-              idPatient: "10000003"
+              idPatient: "P-0003"
               typeIntervention: AMBULANCE
               niveauGravite: CRITIQUE
               motif: Frequence cardiaque critique detectee par capteur
@@ -375,7 +375,7 @@ components:
       name: idPatient
       in: path
       required: true
-      description: Identifiant patient (8 chiffres, le meme que dans le service SOAP)
+      description: Identifiant patient (format P-XXXX, le meme que dans le service SOAP)
       schema:
         $ref: '#/components/schemas/IdPatient'
     IdRendezVous:
@@ -409,8 +409,8 @@ components:
 
     IdPatient:
       type: string
-      pattern: '^[0-9]{8}$'
-      example: "10000001"
+      pattern: '^P-[0-9]{4}'
+      example: "P-0001"
 
     StatutRendezVous:
       type: string

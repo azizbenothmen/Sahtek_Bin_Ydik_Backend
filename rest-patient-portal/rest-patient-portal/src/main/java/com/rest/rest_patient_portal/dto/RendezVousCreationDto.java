@@ -8,9 +8,9 @@ import jakarta.validation.constraints.Size;
 
 @Schema(name = "RendezVousCreation", description = "Donnees de creation d'un rendez-vous")
 public record RendezVousCreationDto(
-        @Schema(example = "10000001", pattern = "^[0-9]{8}$", requiredMode = Schema.RequiredMode.REQUIRED)
+        @Schema(example = "P-0001", pattern = "^P-[0-9]{4}", requiredMode = Schema.RequiredMode.REQUIRED)
         @NotBlank(message = "L'identifiant du patient est obligatoire")
-        @Pattern(regexp = "^[0-9]{8}$", message = "L'identifiant patient doit contenir exactement 8 chiffres")
+        @Pattern(regexp = "^P-[0-9]{4}", message = "L'identifiant patient doit contenir format P-XXXX (ex: P-0001)")
         String idPatient,
 
         @Schema(example = "1", requiredMode = Schema.RequiredMode.REQUIRED)

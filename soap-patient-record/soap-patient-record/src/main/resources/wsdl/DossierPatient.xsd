@@ -6,9 +6,9 @@
 
   
   <xs:simpleType name="IdentifiantPatientType">
-    <xs:annotation><xs:documentation>Identifiant unique du patient (8 chiffres).</xs:documentation></xs:annotation>
+    <xs:annotation><xs:documentation>Identifiant unique du patient, commun a toute la plateforme (format P-XXXX, ex: P-0001).</xs:documentation></xs:annotation>
     <xs:restriction base="xs:string">
-      <xs:pattern value="[0-9]{8}"/>
+      <xs:pattern value="P-[0-9]{4}"/>
     </xs:restriction>
   </xs:simpleType>
 
