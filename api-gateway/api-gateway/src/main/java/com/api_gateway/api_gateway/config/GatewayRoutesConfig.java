@@ -22,6 +22,9 @@ public class GatewayRoutesConfig {
     @Value("${gateway.services.orchestrator-url}")
     private String orchestratorUrl;
 
+    @Value("${gateway.services.soap-patient-url}")
+    private String soapPatientUrl;
+
     @Bean
     public RouterFunction<ServerResponse> restPortalRoutes() {
         return GatewayRouterFunctions.route("rest-patient-portal-direct")
@@ -33,6 +36,7 @@ public class GatewayRoutesConfig {
                                 "/api/v1/rendez-vous",
                                 "/api/v1/rendez-vous/**",
                                 "/api/v1/patients/**",
+                                "/api/v1/prescriptions",
                                 "/api/v1/interventions-urgence",
                                 "/api/v1/interventions-urgence/**"
                         ),
@@ -88,6 +92,15 @@ public class GatewayRoutesConfig {
                 .route(GatewayRequestPredicates.path("/orchestrator/**"), HandlerFunctions.http())
                 .filter(FilterFunctions.stripPrefix(1))
                 .filter(FilterFunctions.uri(orchestratorUrl))
+                .build();
+    }
+
+    @Bean
+    public RouterFunction<ServerResponse> soapPatientRecordRoutes() {
+        // Service SOAP patient : WSDL + endpoint Spring WS (/ws/**) — tout derriere la Gateway :8080
+        return GatewayRouterFunctions.route("soap-patient-record")
+                .route(GatewayRequestPredicates.path("/ws/**", "/ws"), HandlerFunctions.http())
+                .filter(FilterFunctions.uri(soapPatientUrl))
                 .build();
     }
 }
