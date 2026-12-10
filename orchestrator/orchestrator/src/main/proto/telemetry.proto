@@ -1,0 +1,52 @@
+syntax = "proto3";
+
+package telemetry;
+
+option java_multiple_files = true;
+option java_package = "tn.smarthealth.telemetry";
+
+// Niveaux de gravite communs a toute la plateforme
+enum Severity {
+  SEVERITY_UNSPECIFIED = 0;
+  WARNING = 1;
+  CRITICAL = 2;
+}
+
+// Une mesure envoyee par le capteur IoT
+message VitalSign {
+  string patient_id = 1;       // ex: "P-0001"
+  int32 heart_rate = 2;        // battements/min
+  int32 spo2 = 3;              // saturation en oxygene (%)
+  double temperature = 4;      // °C
+  string timestamp = 5;        // ISO 8601, ex: "2026-11-25T10:30:00Z"
+}
+
+// Une alerte generee quand un seuil est depasse
+message Alert {
+  string alert_id = 1;         // ex: "A-123"
+  string patient_id = 2;
+  Severity severity = 3;
+  string type = 4;             // ex: "TACHYCARDIE", "HYPOXIE"
+  string message = 5;          // description lisible
+  VitalSign trigger = 6;       // la mesure qui a declenche l'alerte
+  string timestamp = 7;        // ISO 8601
+}
+
+// Reponse finale apres la fin du flux du capteur
+message StreamSummary {
+  int32 received = 1;          // nb de mesures recues
+  int32 alerts_raised = 2;     // nb d'alertes declenchees
+}
+
+// Filtre pour s'abonner aux alertes
+message AlertSubscription {
+  Severity min_severity = 1;   // WARNING = toutes, CRITICAL = seulement critiques
+}
+
+service TelemetryService {
+  // Le capteur envoie un flux de mesures (client streaming)
+  rpc StreamVitals(stream VitalSign) returns (StreamSummary);
+
+  // L'orchestrator recoit les alertes en direct (server streaming)
+  rpc SubscribeAlerts(AlertSubscription) returns (stream Alert);
+}

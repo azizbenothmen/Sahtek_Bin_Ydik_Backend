@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package tn.smarthealth.gateway;
+
+option java_multiple_files = true;
+option java_package = "tn.smarthealth.gateway.grpc";
+
+enum IncidentSeverity {
+  SEVERITY_UNSPECIFIED = 0;
+  WARNING = 1;
+  CRITICAL = 2;
+}
+
+message IncidentReportNotification {
+  string incident_id = 1;
+  string patient_id = 2;
+  string alert_id = 3;
+  string alert_type = 4;
+  IncidentSeverity severity = 5;
+  string status = 6;
+  string step = 7;
+  bool assurance_valide = 8;
+  int32 taux_remboursement = 9;
+  string intervention_id = 10;
+  string rendez_vous_urgence = 11;
+  string message = 12;
+  string timestamp = 13;
+}
+
+message BroadcastAck {
+  bool delivered = 1;
+  int32 active_clients = 2;
+}
+
+service GatewayNotificationService {
+  rpc PublishIncidentReport(IncidentReportNotification) returns (BroadcastAck);
+  rpc StreamIncidentReports(stream IncidentReportNotification) returns (BroadcastAck);
+}
