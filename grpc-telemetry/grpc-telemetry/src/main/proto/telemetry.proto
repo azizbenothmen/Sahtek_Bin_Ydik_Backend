@@ -5,31 +5,31 @@ package telemetry;
 option java_multiple_files = true;
 option java_package = "tn.smarthealth.telemetry";
 
-// Niveaux de gravité communs à toute la plateforme
+
 enum Severity {
   SEVERITY_UNSPECIFIED = 0;
   WARNING = 1;
   CRITICAL = 2;
 }
 
-// Une mesure envoyée par le capteur IoT
+//mesure envoyée par le capteur IoT
 message VitalSign {
-  string patient_id = 1;       // ex: "P-0001"
-  int32 heart_rate = 2;        // battements/min
-  int32 spo2 = 3;              // saturation en oxygène (%)
-  double temperature = 4;      // °C
-  string timestamp = 5;        // ISO 8601, ex: "2026-11-25T10:30:00Z"
+  string patient_id = 1;       
+  int32 heart_rate = 2;        
+  int32 spo2 = 3;              
+  double temperature = 4;     
+  string timestamp = 5;        
 }
 
 // Une alerte générée quand un seuil est dépassé
 message Alert {
-  string alert_id = 1;         // ex: "A-123"
+  string alert_id = 1;         
   string patient_id = 2;
   Severity severity = 3;
-  string type = 4;             // ex: "TACHYCARDIE", "HYPOXIE"
-  string message = 5;          // description lisible
+  string type = 4;             
+  string message = 5;          
   VitalSign trigger = 6;       // la mesure qui a déclenché l'alerte
-  string timestamp = 7;        // ISO 8601
+  string timestamp = 7;        
 }
 
 // Réponse finale après la fin du flux du capteur

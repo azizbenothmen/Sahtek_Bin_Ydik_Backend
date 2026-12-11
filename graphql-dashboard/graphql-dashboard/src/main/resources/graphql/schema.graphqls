@@ -50,8 +50,8 @@ type FicheIntervention {
   id: String!
   patient: Patient!
   alerte: Alerte!
-  couvertureAssurance: Boolean!     # résultat du SOAP
-  tauxRemboursement: Int            # ex: 80 ou 50
+  couvertureAssurance: Boolean!     
+  tauxRemboursement: Int            
   rendezVousUrgence: String         # id/date du RDV créé via REST
   creeLe: String!
 }
