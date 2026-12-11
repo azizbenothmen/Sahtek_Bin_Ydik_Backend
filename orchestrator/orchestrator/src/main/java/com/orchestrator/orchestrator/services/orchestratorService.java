@@ -234,7 +234,6 @@ public class orchestratorService {
         wf.setConsolidatedSummary(summary);
         workflowRepository.save(wf);
 
-        // Etape 5 : Diffusion temps reel vers API Gateway (gRPC -> SSE)
         wf.advanceTo(workflowStep.REPORT_BROADCAST);
         workflowRepository.save(wf);
 
